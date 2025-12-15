@@ -1,0 +1,168 @@
+/*
+ * Archivo: mascotas.css
+ * Estilos específicos para la página Mis Mascotas
+ */
+
+/* ==================================== */
+/* Estilos Generales y Header */
+/* ==================================== */
+
+/* Asegura que el contenido principal tenga margen para la barra lateral (si no está en inicio_guarderia.css) */
+.main-content {
+    margin-left: 250px;
+    padding: 30px;
+    /* Los colores de fondo y texto deben venir de inicio_guarderia.css */
+}
+
+.back-link {
+    display: inline-block;
+    color: var(--color-principal, #f59f00); 
+    text-decoration: none;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    font-size: 2.5em;
+    margin: 5px 0;
+    color: var(--color-texto, #333333);
+}
+
+.header p {
+    color: #777;
+    margin-bottom: 30px;
+}
+
+/* --- Botón de Acción Principal (Agregar) --- */
+.pet-list-actions {
+    margin-bottom: 25px;
+    text-align: right; /* Alinea el botón a la derecha */
+}
+
+.btn-primary {
+    background-color: var(--color-principal, #f59f00);
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none; /* Es un <a> */
+    display: inline-flex;
+    align-items: center;
+    transition: background-color 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: #e57e00;
+}
+
+.btn-primary .icon {
+    font-size: 1.2em;
+    margin-right: 5px;
+}
+
+/* ==================================== */
+/* Estilos de las Tarjetas de Mascotas */
+/* ==================================== */
+
+.pet-list-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* Espacio entre las tarjetas */
+}
+
+.pet-card {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    transition: box-shadow 0.2s;
+}
+
+.pet-card:hover {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.pet-icon-container {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: #fef0e0; /* Fondo claro */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 20px;
+}
+
+.pet-icon {
+    font-size: 2.5em;
+}
+
+.pet-details {
+    flex-grow: 1; /* Ocupa el espacio central */
+}
+
+.pet-details h3 {
+    margin: 0 0 5px;
+    font-size: 1.3em;
+    color: var(--color-texto);
+}
+
+.pet-details p {
+    margin: 0 0 3px;
+    color: #777;
+    font-size: 0.9em;
+}
+
+.pet-details .notes {
+    font-style: italic;
+    color: #a0a0a0;
+}
+
+/* --- Acciones (Botones de Edición/Eliminar) --- */
+.pet-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.pet-actions a {
+    padding: 8px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.9em;
+    transition: background-color 0.2s;
+}
+
+.btn-secondary {
+    background-color: #f0f0f0;
+    color: var(--color-principal);
+}
+
+.btn-secondary:hover {
+    background-color: #e0e0e0;
+}
+
+.btn-delete {
+    background-color: #ffcccc; /* Rojo claro */
+    color: #d9534f; /* Rojo oscuro */
+}
+
+.btn-delete:hover {
+    background-color: #ffb3b3;
+}
+
+
+/* --- Estado Vacío (si no hay mascotas) --- */
+.empty-state {
+    background-color: white;
+    padding: 40px;
+    border-radius: 8px;
+    text-align: center;
+    color: #888;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    margin-top: 20px;
+}

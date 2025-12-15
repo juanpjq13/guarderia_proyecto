@@ -1,0 +1,266 @@
+/*
+ * Archivo: mis_tareas.css
+ * Estilos específicos para la página Mis Tareas del Trabajador
+ */
+
+:root {
+    --color-principal: #f59f00; 
+    --color-texto: #333;
+    
+    /* Colores de Estatus */
+    --status-pending-bg: #fff9e6;
+    --status-pending-text: #f97316; /* Naranja fuerte */
+    --status-inprogress-bg: #e0f2fe;
+    --status-inprogress-text: #3b82f6; /* Azul */
+    --status-completed-bg: #d1fae5;
+    --status-completed-text: #10b981; /* Verde */
+
+    /* Colores de botones de acción */
+    --btn-comenzar: #10b981; /* Verde (Comenzar servicio) */
+    --btn-completar: #a855f7; /* Púrpura/Azul claro */
+}
+
+/* ==================================== */
+/* 1. HEADER y FILTROS */
+/* ==================================== */
+
+.tareas-header p {
+    font-size: 1em;
+    color: #666;
+    margin-top: 5px;
+}
+
+.search-and-filter {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    width: 60%;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    padding: 8px 15px;
+    background-color: white;
+}
+.search-icon {
+    color: #999;
+    margin-right: 10px;
+}
+.search-bar input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 1em;
+}
+
+.filter-tabs {
+    display: flex;
+    gap: 10px;
+}
+
+.filter-tabs button {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 20px;
+    background-color: #eee;
+    color: #666;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.filter-tabs button.active, .filter-tabs button.tag-pendiente {
+    background-color: var(--status-pending-bg);
+    color: var(--status-pending-text);
+    font-weight: bold;
+}
+
+
+/* ==================================== */
+/* 2. TARJETAS DE TAREAS */
+/* ==================================== */
+
+.tareas-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.tarea-card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* Default para Pendiente/Completado */
+    gap: 20px;
+    align-items: flex-start;
+}
+
+/* --- Estilo de la tarjeta EN PROGRESO (Diseño especial) --- */
+.tarea-card.en-progreso {
+    grid-template-columns: 1fr; /* Una sola columna para esta vista */
+    border: 1px solid #eee;
+}
+
+/* --- Columna Principal de Detalles --- */
+
+.main-details {
+    display: flex;
+    align-items: flex-start;
+    grid-column: 1 / 2;
+}
+.tarea-card.en-progreso .main-details {
+    grid-column: 1 / 1;
+}
+
+.service-icon {
+    font-size: 1.5em;
+    padding: 12px;
+    border-radius: 8px;
+    margin-right: 15px;
+    line-height: 1;
+}
+
+.text-details {
+    flex-grow: 1;
+}
+
+.mascota-name {
+    margin: 0;
+    font-size: 1.2em;
+    color: var(--color-texto);
+}
+.service-name {
+    margin: 3px 0;
+    font-size: 1em;
+    color: #555;
+    font-weight: 500;
+}
+.date-time, .costo-servicio {
+    font-size: 0.9em;
+    color: #999;
+    margin-right: 10px;
+}
+.mostrar-mas-link {
+    color: #999;
+    font-size: 0.8em;
+    text-decoration: none;
+}
+.mostrar-mas-link:hover {
+    color: var(--color-principal);
+}
+
+
+/* --- Notas del Cliente --- */
+.notes-cliente {
+    grid-column: 1 / 2;
+    font-size: 0.9em;
+    color: #777;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed #eee;
+}
+.tarea-card.en-progreso .notes-cliente {
+    border-top: none;
+    padding-top: 0;
+    margin-top: 0;
+}
+
+/* --- Columna de Acciones (Botones y Tags) --- */
+
+.actions-buttons {
+    grid-column: 2 / 3;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-end;
+}
+
+.tag-estado {
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 0.9em;
+    font-weight: bold;
+    text-transform: capitalize;
+    margin-bottom: 5px;
+}
+
+/* Colores de Tags de Estado */
+.tag-pendiente, .tag-confirmado { 
+    background-color: var(--status-pending-bg); 
+    color: var(--status-pending-text); 
+}
+.tag-en-progreso { 
+    background-color: var(--status-inprogress-bg); 
+    color: var(--status-inprogress-text); 
+}
+.tag-completado { 
+    background-color: var(--status-completed-bg); 
+    color: var(--status-completed-text); 
+}
+
+.btn-action {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    font-weight: 500;
+    cursor: pointer;
+    font-size: 0.9em;
+    width: 100%;
+    max-width: 180px;
+    text-align: center;
+}
+
+.btn-comenzar {
+    background-color: var(--btn-comenzar); /* Verde */
+    color: white;
+}
+.btn-completar {
+    background-color: var(--btn-completar); /* Púrpura/Azul claro del diseño */
+    color: white;
+}
+
+
+/* ==================================== */
+/* 3. Estilos Específicos EN PROGRESO */
+/* ==================================== */
+
+.en-progreso-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    grid-column: 1 / -1; /* Ocupa todo el ancho */
+    margin-top: 10px;
+}
+
+.en-progreso-panel textarea {
+    width: 100%;
+    min-height: 80px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    resize: vertical;
+    font-size: 0.95em;
+    box-sizing: border-box;
+}
+
+.progress-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 10px;
+    border-top: 1px solid #eee;
+}
+
+.progress-actions .tag-estado {
+    margin-bottom: 0;
+}
+
+.progress-actions .btn-completar {
+    max-width: 180px;
+}

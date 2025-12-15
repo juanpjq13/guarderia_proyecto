@@ -1,0 +1,291 @@
+/*
+ * Archivo: inicio_administrador.css
+ * Estilos para el diseño del dashboard (KPIs, Herramientas y Detalles)
+ */
+
+/* ==================================== */
+/* 1. SECCIÓN DE TARJETAS KPI (RESUMEN SUPERIOR) */
+/* ==================================== */
+
+.kpi-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.kpi-card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    display: flex;
+    align-items: center;
+    border-top: 5px solid; /* Usado para indicar el color de cada tarjeta */
+}
+
+.kpi-card.guarderia { border-top-color: #f59f00; /* Naranja */ }
+.kpi-card.del-dia { border-top-color: #3b82f6; /* Azul */ }
+.kpi-card.pendientes { border-top-color: #a855f7; /* Púrpura */ }
+.kpi-card.totales { border-top-color: #10b981; /* Verde/Teal */ }
+
+.card-icon {
+    font-size: 2.5em;
+    margin-right: 15px;
+    line-height: 1;
+}
+
+.card-content .title {
+    margin: 0 0 5px 0;
+    color: #666;
+    font-size: 0.9em;
+}
+
+.card-content .value {
+    display: block;
+    font-size: 1.8em;
+    font-weight: bold;
+    color: var(--color-texto);
+    line-height: 1;
+}
+
+.card-content .detail {
+    font-size: 0.8em;
+    color: #999;
+}
+
+
+/* ==================================== */
+/* 2. SECCIÓN DE HERRAMIENTAS RÁPIDAS (CUADRÍCULAS) */
+/* ==================================== */
+
+.tools-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.tool-card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    text-align: left;
+    text-decoration: none;
+    transition: transform 0.2s;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #f0f0f0;
+}
+
+.tool-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Iconos de las herramientas (usamos círculos de color en el ejemplo) */
+.tool-icon {
+    font-size: 2em;
+    display: block;
+    margin-bottom: 10px;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    text-align: center;
+    line-height: 1;
+    position: relative;
+    background-color: var(--color-fondo-claro);
+    padding: 5px;
+}
+
+.tool-card.mascotas .tool-icon { background-color: #ffecc6; color: #f59f00; }
+.tool-card.reservaciones .tool-icon { background-color: #dbeafe; color: #3b82f6; }
+.tool-card.reportes .tool-icon { background-color: #f3e8ff; color: #a855f7; }
+.tool-card.ajustes .tool-icon { background-color: #e0f7fa; color: #3d9be5; }
+
+
+.tool-title {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: var(--color-texto);
+    margin: 0 0 5px 0;
+}
+
+.tool-description {
+    font-size: 0.85em;
+    color: #777;
+    margin: 0;
+}
+
+/* Marca de esquina derecha superior (como en el ejemplo) */
+.tool-card::after {
+    content: " ";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 0 20px 20px 0;
+    border-color: transparent var(--color-principal) transparent transparent;
+    opacity: 0.1;
+}
+
+/* ==================================== */
+/* 3. SECCIÓN INFERIOR (RESERVACIONES Y RESUMEN) */
+/* ==================================== */
+
+.details-row {
+    display: flex;
+    gap: 30px;
+}
+
+.recent-reservations {
+    flex: 2; /* Ocupa más espacio */
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.status-summary {
+    flex: 1; /* Ocupa menos espacio */
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #f0f0f0;
+    padding-bottom: 10px;
+}
+
+.title-row h3 {
+    font-size: 1.2em;
+    color: var(--color-texto);
+    margin: 0;
+}
+
+.ver-todo {
+    color: #3b82f6; /* Azul para "Ver todo" */
+    text-decoration: none;
+    font-size: 0.9em;
+    font-weight: bold;
+}
+
+/* --- Lista de Reservaciones Recientes --- */
+
+.reservation-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px dashed #eee;
+}
+
+.reservation-item:last-child {
+    border-bottom: none;
+}
+
+.status-indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 10px;
+    flex-shrink: 0;
+}
+
+.status-indicator.completed { background-color: #10b981; }
+.status-indicator.confirmed { background-color: #3b82f6; }
+
+
+.res-info {
+    flex-grow: 1;
+}
+
+.res-info .name {
+    font-weight: bold;
+    color: var(--color-texto);
+    display: block;
+}
+
+.res-info .service {
+    font-size: 0.85em;
+    color: #666;
+}
+
+.date {
+    font-size: 0.85em;
+    color: #999;
+    margin-right: 15px;
+    flex-shrink: 0;
+}
+
+.tag {
+    font-size: 0.75em;
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.tag-completed {
+    background-color: #d1fae5;
+    color: #065f46;
+}
+
+.tag-confirmed {
+    background-color: #dbeafe;
+    color: #1e40af;
+}
+
+/* --- Resumen de Estado --- */
+
+.summary-box {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.summary-item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border-radius: 8px;
+    background-color: #f7f7f7;
+}
+
+.summary-item .icon {
+    font-size: 1.2em;
+    margin-right: 10px;
+}
+
+.summary-item.cuidados {
+    background-color: #d1fae5;
+}
+.summary-item.cuidados .icon {
+    color: #065f46;
+}
+
+.summary-item.casa {
+    background-color: #e0f2fe;
+}
+.summary-item.casa .icon {
+    color: #1d4ed8;
+}
+
+.summary-item span:nth-child(2) {
+    flex-grow: 1;
+    font-weight: 500;
+    color: var(--color-texto);
+}
+
+.summary-item .count {
+    font-size: 1.2em;
+    font-weight: bold;
+}

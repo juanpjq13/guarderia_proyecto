@@ -1,0 +1,140 @@
+/* Variables de color */
+:root {
+    --color-fondo: #fff5e8; /* Color crema/amarillo muy pálido del fondo */
+    --color-principal: #f59f00; /* Color naranja/amarillo fuerte (botones y borde) */
+    --color-texto: #333333;
+    --color-blanco: #ffffff;
+}
+
+/* Estilos Generales */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-fondo);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Contenedor principal de la página de inicio */
+.container {
+    display: flex;
+    justify-content: center; /* Cambiado a center para un mejor centrado */
+    align-items: center;
+    flex-grow: 1; 
+    padding: 20px;
+    gap: 50px; /* Espacio entre el texto y la imagen */
+}
+
+/* 1. Encabezado (Header) */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 40px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+}
+
+.logo-img {
+    width: 40px; /* Reduje el tamaño para que encaje mejor en el header */
+    height: 40px;
+    margin-right: 10px;
+}
+
+.logo-text {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--color-texto);
+}
+
+/* Estilo para los enlaces de navegación */
+.nav-buttons a {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-left: 10px;
+    text-decoration: none; /* Elimina el subrayado de los enlaces */
+    display: inline-block;
+    text-align: center;
+}
+
+.nav-iniciar_sesion {
+    background: none;
+    color: var(--color-texto);
+}
+
+.nav-registrarse {
+    background-color: var(--color-principal);
+    color: white;
+    transition: background-color 0.3s;
+}
+
+/* 2. Sección de Contenido (Texto e Imagen) */
+.content-left {
+    max-width: 450px;
+    text-align: left;
+}
+
+.main-title {
+    font-size: 4em;
+    margin-bottom: 0.1em;
+    color: var(--color-texto);
+    font-weight: 900;
+}
+
+.tagline {
+    font-size: 1.2em;
+    color: var(--color-texto);
+    margin-bottom: 30px;
+}
+
+/* Estilo para los enlaces de acción principales */
+.action-buttons a {
+    padding: 12px 30px;
+    border: 2px solid var(--color-principal); 
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: bold;
+    margin-right: 15px;
+    text-decoration: none; /* Elimina el subrayado */
+    display: inline-block;
+    text-align: center;
+}
+
+.btn-iniciar_sesion {
+    background-color: var(--color-principal);
+    color: white;
+    border: none; 
+}
+
+.btn-registrarse {
+    background-color: white;
+    color: var(--color-texto);
+    border: 1px solid #ccc; /* Borde más sutil para el botón blanco */
+}
+
+/* 3. Sección de Imagen */
+.image-right {
+    padding: 5px;
+    border: 5px solid var(--color-principal); 
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.image-right img {
+    display: block;
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 5px;
+}

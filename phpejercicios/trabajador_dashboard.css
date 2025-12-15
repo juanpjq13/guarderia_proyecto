@@ -1,0 +1,313 @@
+/*
+ * Archivo: trabajador_dashboard.css
+ * Estilos específicos para el dashboard del Trabajador (ajustes sobre admin_dashboard.css)
+ */
+
+:root {
+    --color-principal: #f59f00; 
+    --color-secundario: #d18800;
+    --color-texto: #333;
+    --color-fondo-claro: #f4f7f6;
+    
+    /* Colores del Dashboard del Trabajador */
+    --kpi-naranja: #ff9900;
+    --kpi-azul: #3b82f6;
+    --kpi-morado: #a855f7;
+    --kpi-verde: #10b981;
+    --kpi-gris: #6b7280;
+
+    /* Colores de Estatus de Tareas */
+    --status-completed-bg: #d1fae5;
+    --status-completed-text: #059669;
+    --status-confirmed-bg: #e0f2fe;
+    --status-confirmed-text: #3b82f6;
+    --status-pending-bg: #fff9e6;
+    --status-pending-text: #f97316;
+}
+
+/* ==================================== */
+/* 1. HEADER Y BOTONES */
+/* ==================================== */
+
+.admin-header {
+    /* Reutilizado de admin_dashboard.css, pero ajustamos la estructura */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 5px;
+}
+
+.page-title {
+    font-size: 1.5em;
+    color: #999;
+    margin: 0;
+}
+
+.welcome-message {
+    font-size: 2em;
+    color: var(--color-texto);
+    margin: 0;
+    flex-grow: 1; /* Permite que ocupe el espacio */
+    padding-left: 20px;
+}
+
+.btn-cerrar-sesion {
+    background: none;
+    border: 1px solid #ddd;
+    color: var(--color-texto);
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+/* ==================================== */
+/* 2. TARJETAS KPI (Key Performance Indicators) */
+/* ==================================== */
+
+.kpi-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.kpi-card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+}
+
+.kpi-card .card-icon {
+    font-size: 1.5em;
+    padding: 8px;
+    border-radius: 8px;
+    width: min-content;
+    margin-bottom: 10px;
+}
+.kpi-card .card-content {
+    display: flex;
+    flex-direction: column;
+}
+.kpi-card .title {
+    font-size: 0.9em;
+    color: #777;
+    margin: 0;
+}
+.kpi-card .value {
+    font-size: 2.5em;
+    font-weight: bold;
+    color: var(--color-texto);
+    margin: 5px 0;
+}
+.kpi-card .detail {
+    font-size: 0.9em;
+    color: #999;
+}
+
+/* Colores de iconos de KPI */
+.icon-naranja { background-color: #ffecc6; color: var(--kpi-naranja); }
+.icon-azul { background-color: #e0f2fe; color: var(--kpi-azul); }
+.icon-morado { background-color: #f3e8ff; color: var(--kpi-morado); }
+.icon-verde { background-color: #d1fae5; color: var(--kpi-verde); }
+
+
+/* ==================================== */
+/* 3. ACCESOS RÁPIDOS (Quick Links) */
+/* ==================================== */
+
+.quick-access-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.quick-link {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    display: flex;
+    align-items: center;
+    border-top: 5px solid transparent; /* Para el color del acento */
+    cursor: pointer;
+    transition: box-shadow 0.2s, border-top-color 0.2s;
+}
+
+.quick-link:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.quick-link .link-icon {
+    font-size: 2em;
+    padding: 10px;
+    border-radius: 8px;
+    margin-right: 15px;
+    line-height: 1;
+}
+
+.quick-link h3 {
+    font-size: 1.1em;
+    margin: 0 0 3px 0;
+    color: var(--color-texto);
+}
+
+.quick-link p {
+    font-size: 0.85em;
+    color: #777;
+    margin: 0;
+}
+
+/* Colores específicos de la imagen */
+.mis-tareas { border-top-color: var(--kpi-naranja); }
+.mascotas-asignadas { border-top-color: var(--kpi-azul); }
+.horario-trabajo { border-top-color: var(--kpi-morado); }
+.perfil { border-top-color: var(--kpi-gris); }
+
+.quick-link .link-icon.icon-naranja { background-color: #fff0e0; }
+.quick-link .link-icon.icon-azul { background-color: #e0f2fe; }
+.quick-link .link-icon.icon-morado { background-color: #f5eefd; }
+.quick-link .link-icon.icon-gris { background-color: #f0f0f0; }
+
+
+/* ==================================== */
+/* 4. TAREAS RECIENTES Y RESUMEN */
+/* ==================================== */
+
+.recent-and-summary-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+}
+
+.panel {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+.panel-header h2 {
+    font-size: 1.5em;
+    margin: 0;
+    color: var(--color-texto);
+}
+.ver-todo {
+    color: var(--color-principal);
+    text-decoration: none;
+    font-size: 0.9em;
+    font-weight: bold;
+}
+
+/* --- Lista de Tareas Recientes --- */
+
+.task-list {
+    list-style: none;
+    padding: 0;
+}
+.task-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+.task-item:last-child {
+    border-bottom: none;
+}
+
+.task-icon {
+    font-size: 1.5em;
+    margin-right: 15px;
+}
+
+.task-details {
+    flex-grow: 1;
+}
+
+.mascota-name {
+    font-weight: bold;
+    color: var(--color-texto);
+    margin-right: 5px;
+}
+.service-name {
+    font-size: 0.9em;
+    color: #777;
+}
+
+.task-date {
+    font-size: 0.85em;
+    color: #999;
+    margin-right: 20px;
+}
+
+.task-status {
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-size: 0.8em;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+.status-completed {
+    background-color: var(--status-completed-bg);
+    color: var(--status-completed-text);
+}
+.status-confirmed {
+    background-color: var(--status-confirmed-bg);
+    color: var(--status-confirmed-text);
+}
+
+
+/* --- Resumen de Estatus --- */
+
+.summary-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.summary-item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 1em;
+}
+
+.summary-item .icon {
+    font-size: 1.5em;
+    margin-right: 15px;
+}
+
+.summary-item span {
+    flex-grow: 1;
+    color: var(--color-texto);
+}
+
+.summary-item .count {
+    font-weight: bold;
+    font-size: 1.5em;
+}
+
+/* Colores de Resumen */
+.item-completado {
+    background-color: var(--status-completed-bg);
+}
+.item-pendiente {
+    background-color: var(--status-pending-bg);
+}
+.item-pendiente .icon {
+    color: var(--status-pending-text);
+}

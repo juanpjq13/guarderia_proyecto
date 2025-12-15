@@ -1,0 +1,184 @@
+/* Variables y Base */
+:root {
+    --color-fondo: #fff5e8;
+    --color-principal: #f59f00;
+    --color-texto: #333333;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    display: flex;
+    min-height: 100vh;
+    background-color: var(--color-fondo);
+}
+
+/* Contenedor Principal de Dos Columnas (Igual que login) */
+.split-container {
+    display: flex;
+    width: 100%;
+    /* Necesario para posicionar el botón de regreso */
+    position: relative; 
+}
+
+/* Estilo para el botón de Volver al Inicio (ícono eliminado) */
+.back-button {
+    position: absolute; 
+    top: 20px; 
+    left: 20px;
+    text-decoration: none;
+    color: var(--color-principal);
+    font-weight: bold;
+    padding: 8px 15px;
+    border: 1px solid var(--color-principal);
+    border-radius: 5px;
+    background-color: white;
+    transition: background-color 0.3s;
+    z-index: 10; 
+}
+
+.back-button:hover {
+    background-color: var(--color-fondo);
+}
+/* Fin estilo botón */
+
+/* Columna Izquierda (Formulario) */
+.left-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* Contenedor del Formulario (Tarjeta) */
+.form-card {
+    background-color: white;
+    padding: 40px 50px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+    text-align: left;
+}
+
+/* Estilo del Header del Formulario */
+.form-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+}
+.form-header img {
+    width: 30px;
+    height: 30px;
+    margin-right: 8px;
+}
+.form-header span {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--color-principal);
+}
+
+.form-card h2 {
+    font-size: 24px;
+    color: var(--color-texto);
+    margin-bottom: 25px;
+    text-align: left;
+}
+.input-group {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ddd; 
+    border-radius: 5px;
+    margin-bottom: 15px;
+    padding: 0 15px; 
+    background-color: #f9f9f9;
+}
+.input-group input {
+    border: none;
+    padding: 10px 0;
+    flex-grow: 1;
+    font-size: 1em;
+    background: transparent;
+}
+.input-group input:focus {
+    outline: none;
+}
+.input-icon {
+    display: none; 
+}
+
+input[type="submit"] {
+    width: 100%;
+    background-color: var(--color-principal);
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: bold;
+    margin-top: 10px;
+    transition: background-color 0.3s;
+}
+input[type="submit"]:hover {
+    background-color: #e09000;
+}
+.login-link {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.9em;
+}
+.login-link a {
+    color: var(--color-principal);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* AJUSTES PARA EL PANEL DERECHO */
+.right-panel {
+    flex: 1;
+    background-color: var(--color-principal);
+    display: flex;
+    flex-direction: column; 
+    align-items: center;
+    justify-content: center;
+    padding: 40px; 
+    text-align: center; 
+}
+.right-panel h3 {
+    color: white;
+    font-size: 2.2em; /* Título más grande */
+    padding: 0; 
+    margin-bottom: 25px; /* Más espacio */
+    font-weight: 900; /* Extra bold */
+}
+/* Texto con mejor formato */
+.right-panel p {
+    color: white;
+    font-size: 1.35em; /* Aún más grande */
+    line-height: 1.7; /* Mejor interlineado para lectura */
+    max-width: 95%; 
+    margin-bottom: 40px; /* Más espacio antes de las imágenes */
+    font-weight: 500;
+}
+
+/* Estilos para la galería de imágenes (más grandes) */
+.image-gallery {
+    display: flex;
+    justify-content: space-evenly; /* Distribución uniforme */
+    gap: 15px; /* Más separación */
+    width: 100%; /* Ocupa todo el ancho disponible */
+    max-width: 500px;
+}
+
+.pet-image {
+    width: 150px; /* Tamaño de imagen aumentado */
+    height: 150px; /* Tamaño de imagen aumentado */
+    object-fit: cover; 
+    border-radius: 50%; 
+    border: 6px solid white; /* Borde más grueso */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+/* FIN AJUSTES PARA EL PANEL DERECHO */

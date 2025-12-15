@@ -1,0 +1,241 @@
+/*
+ * Archivo: reservaciones.css
+ * Estilos específicos para la página de Reservaciones
+ * NOTA: Asume que variables como --color-principal, --color-texto, etc., están definidas en inicio_guarderia.css
+ */
+
+/* ==================================== */
+/* Estilos Generales y Header */
+/* ==================================== */
+
+.main-content {
+    /* Asumiendo que el main-content ya tiene un margen izquierdo desde inicio_guarderia.css */
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.header {
+    width: 100%;
+    max-width: 800px;
+    text-align: left;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 2.5em;
+    color: var(--color-texto, #333);
+    margin: 0 0 5px 0;
+}
+
+.header p {
+    color: #777;
+}
+
+/* ==================================== */
+/* SECCIÓN 1: SELECCIÓN DEL SERVICIO (Grid) */
+/* ==================================== */
+
+.service-selection-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 columnas iguales */
+    gap: 20px;
+    width: 100%;
+    max-width: 800px;
+    margin-bottom: 40px;
+}
+
+.service-card {
+    background: #fff;
+    padding: 25px;
+    border-radius: 10px;
+    border: 2px solid #eee;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    display: block; 
+}
+
+.service-card:hover {
+    border-color: var(--color-principal, #f59f00);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.service-card h3 {
+    color: var(--color-texto, #333);
+    font-size: 1.3em;
+    margin-top: 0;
+}
+
+.service-card p {
+    font-size: 0.9em;
+    color: #777;
+    min-height: 40px; 
+}
+
+.service-card .price {
+    display: block;
+    font-weight: bold;
+    font-size: 1.1em;
+    color: var(--color-principal, #f59f00);
+    margin-top: 15px;
+}
+
+/* Ocultar el radio button nativo */
+.service-card input[type="radio"] {
+    display: none;
+}
+
+/* Estilo para la tarjeta seleccionada */
+.service-card input[type="radio"]:checked {
+    border-color: var(--color-principal, #f59f00);
+    box-shadow: 0 0 0 3px var(--color-principal, #f59f00);
+}
+
+.service-card input[type="radio"]:checked + h3 {
+    color: var(--color-principal, #f59f00);
+}
+
+.service-card input[type="radio"]:checked ~ .price {
+    color: #222; 
+}
+
+
+/* ==================================== */
+/* SECCIÓN 2: FORMULARIO DE RESERVA */
+/* ==================================== */
+
+.reservation-form {
+    background: #fff;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    width: 100%;
+    max-width: 800px;
+}
+
+.reservation-form h2 {
+    color: var(--color-principal, #f59f00);
+    margin-top: 0;
+    border-bottom: 2px solid #f59f0033;
+    padding-bottom: 10px;
+    margin-bottom: 30px;
+}
+
+.form-section {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: var(--color-texto, #333);
+}
+
+input[type="date"], select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 1em;
+    margin-bottom: 15px;
+}
+
+.input-row {
+    display: flex;
+    gap: 20px;
+}
+
+.input-group {
+    flex: 1;
+}
+
+
+/* --- Estilos para los Slots de Hora Fijos (RECTANGULAR Y COLOR) --- */
+
+.time-slots-grid {
+    display: flex; 
+    gap: 10px; 
+    margin-top: 10px;
+    flex-wrap: wrap; 
+}
+
+.time-slot-option {
+    display: inline-block; 
+    cursor: pointer;
+    text-align: center;
+    padding: 12px 18px;
+    border: 1px solid #ddd;
+    border-radius: 6px; /* Rectangular */
+    transition: all 0.2s ease-in-out;
+    font-weight: 500;
+    color: #555;
+    background-color: #ffffff; /* Fondo Blanco */
+}
+
+.time-slot-option input[type="radio"] {
+    display: none; 
+}
+
+/* Estilo visual al hacer hover */
+.time-slot-option:hover {
+    background-color: #f5f5f5; /* Un gris muy ligero al pasar el ratón */
+    border-color: var(--color-principal, #f59f00);
+}
+
+/* Estilo para la opción seleccionada */
+.time-slot-option input[type="radio"]:checked + span {
+    background-color: var(--color-principal, #f59f00); /* Fondo Naranja */
+    color: white;
+    font-weight: 700;
+    border-radius: 6px; /* Rectangular */
+    
+    /* El truco de padding/margin para rellenar la etiqueta */
+    padding: 11px 17px; 
+    margin: -12px -18px; 
+    display: block;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); 
+}
+
+/* --- Resumen de Precio --- */
+.price-summary {
+    background: #fff8f0;
+    border: 1px solid #f59f0055;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 30px;
+}
+.price-summary h4 {
+    margin-top: 0;
+    color: var(--color-principal, #f59f00);
+}
+.price-summary h3 {
+    margin-top: 10px;
+    color: var(--color-texto, #333);
+}
+
+/* --- Botón --- */
+.button-group {
+    text-align: right;
+    margin-top: 30px;
+}
+
+.btn-reservar {
+    background-color: var(--color-principal, #f59f00);
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 1.1em;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.2s;
+}
+.btn-reservar:hover {
+    background-color: #e57e00;
+}

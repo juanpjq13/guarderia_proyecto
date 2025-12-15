@@ -1,0 +1,167 @@
+:root {
+    --color-principal: #f59f00;
+    --color-texto: #333;
+    --color-gris-claro: #f4f4f4;
+    --border-color: #e0e0e0;
+    
+   
+    --status-pendiente-bg: #fff9e6;
+    --status-pendiente-text: #f97316;
+    --status-progreso-bg: #dbeafe;
+    --status-progreso-text: #3b82f6;
+    --status-completado-bg: #d1fae5;
+    --status-completado-text: #10b981;
+}
+
+.agenda-content {
+    
+    background-color: white; 
+    padding: 0; 
+    box-shadow: none;
+}
+
+.agenda-header {
+   
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 30px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.agenda-header h1 {
+    font-size: 1.8em;
+    margin: 0;
+}
+
+.date-selector {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-weight: 500;
+}
+.date-selector span {
+    color: var(--color-principal);
+}
+.date-selector .btn-date {
+    background: none;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    padding: 5px 10px;
+    cursor: pointer;
+    color: #666;
+}
+
+
+.turno-info {
+    padding: 15px 30px;
+    background-color: var(--color-gris-claro);
+    font-size: 1.1em;
+    font-weight: 500;
+    color: var(--color-texto);
+    border-bottom: 1px solid var(--border-color);
+}
+
+
+.timeline-container {
+    padding: 30px;
+}
+
+.timeline-container h3 {
+    font-size: 1.4em;
+    margin-bottom: 20px;
+    color: #555;
+}
+
+.timeline-grid {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    position: relative;
+    border-left: 1px solid var(--border-color); 
+    margin-left: 5px; 
+}
+
+
+.timeline-hours {
+    grid-column: 1;
+    margin-top: -15px; 
+}
+
+.hour-marker {
+    height: 60px; 
+    position: relative;
+}
+
+.hour-label {
+    position: absolute;
+    right: 15px;
+    top: -10px;
+    font-size: 0.9em;
+    color: #999;
+}
+
+.timeline-line {
+   
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 15px;
+    height: 1px;
+    background-color: var(--border-color);
+}
+
+
+.timeline-events {
+    grid-column: 2;
+    padding-left: 20px;
+    position: relative;
+}
+
+
+.timeline-filler {
+    visibility: hidden;
+}
+
+.task-event {
+    position: absolute;
+    width: 95%; 
+    padding: 8px 10px;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    font-size: 0.9em;
+    cursor: pointer;
+    border-left: 4px solid; 
+    box-sizing: border-box;
+    z-index: 10;
+}
+
+.task-time {
+    font-weight: bold;
+    margin-bottom: 3px;
+    font-size: 0.95em;
+}
+
+.task-name, .task-service {
+    display: block;
+    line-height: 1.3;
+}
+.task-name {
+    font-weight: 600;
+}
+.task-service {
+    color: #666;
+}
+
+
+.event-pendiente { 
+    background-color: var(--status-pendiente-bg); 
+    border-left-color: var(--status-pendiente-text);
+}
+.event-en-progreso { 
+    background-color: var(--status-progreso-bg); 
+    border-left-color: var(--status-progreso-text);
+}
+.event-completado { 
+    background-color: var(--status-completado-bg); 
+    border-left-color: var(--status-completado-text);
+}

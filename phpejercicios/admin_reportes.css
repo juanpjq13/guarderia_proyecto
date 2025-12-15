@@ -1,0 +1,107 @@
+:root {
+    --color-principal: #f59f00; 
+    --color-texto: #333;
+    --color-fondo-claro: #f4f7f6;
+    
+    /* Colores de KPI */
+    --kpi-ganancias: #10b981; /* Verde */
+    --kpi-reservaciones: #3b82f6; /* Azul */
+    --kpi-completados: #a855f7; /* Púrpura */
+    --kpi-mascotas: #06b6d4; /* Cyan */
+}
+
+
+
+.reportes-header {
+
+    display: flex;
+    flex-direction: row; 
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.reportes-header h1 {
+    margin-bottom: 0;
+}
+
+.header-actions {
+    display: flex;
+    gap: 15px;
+}
+
+.select-filtro {
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    font-size: 0.9em;
+    cursor: pointer;
+    background-color: white;
+}
+
+.btn-exportar {
+    background-color: var(--color-principal);
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: background-color 0.2s;
+}
+
+.btn-exportar:hover {
+    background-color: #e88d00;
+}
+
+.periodo-info {
+    font-size: 1em;
+    color: #666;
+    margin: 10px 0 30px 0;
+}
+.periodo-info strong {
+    font-weight: bold;
+    color: var(--color-principal);
+}
+
+
+.reportes-kpi-grid {
+    display: grid;
+ 
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+    width: 100%;
+}
+
+.reportes-kpi-grid .kpi-card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    display: flex;
+    align-items: center;
+}
+
+.kpi-card.ganancias .card-icon { color: var(--kpi-ganancias); }
+.kpi-card.reservaciones .card-icon { color: var(--kpi-reservaciones); }
+.kpi-card.completados .card-icon { color: var(--kpi-completados); }
+.kpi-card.mascotas-total .card-icon { color: var(--kpi-mascotas); }
+
+.kpi-card .card-icon {
+    font-size: 3em;
+    margin-right: 15px;
+    line-height: 1;
+    background-color: var(--color-fondo-claro);
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.kpi-card .card-content .value {
+    font-size: 2em;
+}
+
+.kpi-card .card-content .title {
+    font-size: 1em;
+}

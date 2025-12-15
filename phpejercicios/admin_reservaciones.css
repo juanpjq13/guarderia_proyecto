@@ -1,0 +1,377 @@
+:root {
+    --color-principal: #f59f00; 
+    --color-secundario: #d18800;
+    --color-texto: #333;
+    --color-fondo-claro: #f4f7f6;
+    --color-pendiente: #f97316; 
+    --color-progreso: #3b82f6; 
+    --color-aceptar: #b98c10;
+    --color-rechazar: #ef4444; 
+    --color-confirmado: #28a745; 
+    --color-completado: #e65100; 
+}
+
+
+.page-header {
+    margin-bottom: 30px;
+}
+.back-link {
+    display: inline-block;
+    color: var(--color-principal); 
+    text-decoration: none;
+    font-weight: bold;
+    margin-bottom: 10px;
+    font-size: 0.9em;
+}
+.page-header h1 {
+    font-size: 2.2em;
+    margin: 5px 0 0;
+    color: var(--color-texto);
+}
+.page-header p {
+    color: #777;
+    margin-top: 5px;
+}
+
+.search-and-filter {
+    margin-bottom: 25px;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    background: white;
+    padding: 8px 15px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    max-width: 600px;
+    margin-bottom: 20px;
+}
+.search-icon {
+    margin-right: 10px;
+    color: #999;
+}
+
+.search-bar input {
+    border: none;
+    outline: none;
+    flex-grow: 1;
+    padding: 5px 0;
+    font-size: 1em;
+}
+
+.filter-tabs {
+    display: flex;
+    gap: 10px;
+}
+
+.tab-button {
+    background: white;
+    border: 1px solid #eee;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 0.9em;
+    font-weight: 500;
+    color: #666;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.tab-button.active {
+    background-color: var(--color-principal);
+    color: white;
+    border-color: var(--color-principal);
+    font-weight: bold;
+}
+
+
+
+.reservaciones-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.reservacion-card {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    padding: 20px;
+    border-left: 5px solid;
+    transition: box-shadow 0.3s;
+}
+.reservacion-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.reservacion-card.pendiente { border-left-color: var(--color-pendiente); }
+.reservacion-card.en-progreso { border-left-color: var(--color-progreso); }
+.reservacion-card.confirmado { border-left-color: var(--color-confirmado); }
+.reservacion-card.completado { border-left-color: var(--color-completado); }
+
+
+
+
+.minimized-view {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.service-icon {
+    font-size: 1.8em;
+    margin-right: 20px;
+    padding: 10px;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+.reservacion-card.pendiente .service-icon { background-color: #ffeec8; color: var(--color-pendiente); }
+.reservacion-card.en-progreso .service-icon { background-color: #e0f2fe; color: var(--color-progreso); }
+.reservacion-card.confirmado .service-icon { background-color: #d4edda; color: var(--color-confirmado); }
+.reservacion-card.completado .service-icon { background-color: #ffefc2; color: var(--color-completado); }
+
+
+.main-info {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.main-info .name {
+    font-size: 1.5em;
+    color: var(--color-texto);
+    margin: 0;
+}
+.main-info .service-name {
+    font-size: 1em;
+    color: #555;
+    margin: 0;
+    margin-bottom: 5px;
+}
+
+.date-cost-min {
+    font-size: 0.9em;
+    color: #999;
+}
+
+.actions-min {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-shrink: 0;
+}
+
+.detail-worker-min {
+    font-size: 0.9em;
+    color: #777;
+}
+
+.toggle-details {
+    color: var(--color-progreso);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.9em;
+}
+
+
+.tag-estado {
+    font-size: 0.85em;
+    padding: 4px 10px;
+    border-radius: 5px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+.tag-pendiente { background-color: #ffe0b2; color: var(--color-pendiente); }
+.tag-en-progreso { background-color: #e0f2fe; color: var(--color-progreso); }
+.tag-confirmado { background-color: #d4edda; color: var(--color-confirmado); }
+.tag-completado { background-color: #ffefc2; color: var(--color-completado); }
+.tag-cancelado { background-color: #fcebeb; color: var(--color-rechazar); } 
+
+
+
+
+.expanded-details {
+    display: none;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px dashed #eee;
+}
+
+.reservacion-card.expanded .expanded-details {
+    display: block; 
+}
+
+.reservacion-card.expanded .minimized-view .actions-min {
+    display: none; 
+}
+.reservacion-card.expanded .minimized-view {
+    border-bottom: 1px solid #eee;
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+}
+
+
+.expanded-grid {
+    display: grid;
+    /* Ajuste de columnas: Menos espacio para la columna de Notas (que ahora es solo datos del dueño) */
+    grid-template-columns: 2fr 2fr 1.5fr 1fr; /* Datos Dueño/Mascota, Trabajador, Calendario, Acciones */
+    gap: 20px;
+}
+
+.column-notes {
+    grid-column: 1 / 2;
+}
+
+
+.column-notes p {
+    font-size: 0.95em;
+    line-height: 1.5;
+    margin: 5px 0;
+    color: #555;
+}
+.column-notes h4 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: var(--color-secundario);
+}
+.detail-worker-info {
+    display: block;
+    margin-top: 10px;
+    font-size: 0.9em;
+    color: var(--color-progreso);
+    font-weight: bold;
+}
+
+
+.column-worker {
+    grid-column: 2 / 3;
+    display: flex;
+    flex-direction: column;
+}
+
+.column-worker label {
+    font-weight: bold;
+    font-size: 0.9em;
+    margin-bottom: 5px;
+    color: var(--color-texto);
+}
+
+.carer-select {
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--color-principal);
+    font-size: 0.9em;
+    margin-bottom: 10px;
+    cursor: pointer;
+    background-color: white;
+}
+.carer-select:focus {
+    border-color: var(--color-progreso);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+    outline: none;
+}
+
+.help-text {
+    font-size: 0.8em;
+    color: #888;
+    margin-top: -5px;
+}
+
+.worker-availability {
+    font-size: 0.85em;
+    color: #666;
+    margin: 5px 0;
+    padding: 5px 10px;
+    background: #e0f2fe;
+    border-radius: 4px;
+    font-weight: 500;
+}
+
+
+
+.column-calendar {
+    grid-column: 3 / 4;
+}
+.column-calendar h4 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 1em;
+    color: var(--color-secundario);
+}
+
+.calendar-container {
+    background: var(--color-fondo-claro);
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.calendar-date {
+    display: block;
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: var(--color-principal);
+    font-size: 0.9em;
+}
+
+
+
+.column-actions {
+    grid-column: 4 / 5;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+}
+
+.btn-action {
+    padding: 10px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    font-size: 0.9em;
+    transition: background-color 0.2s, opacity 0.2s;
+    text-align: center;
+    text-decoration: none; 
+}
+
+.btn-action:hover {
+    opacity: 0.9;
+}
+
+.btn-aceptar {
+    background-color: var(--color-aceptar);
+    color: white;
+}
+.btn-rechazar, .btn-cancelar {
+    background-color: var(--color-rechazar);
+    color: white;
+}
+
+.btn-completar, .btn-historial { 
+    background-color: var(--color-principal); 
+    color: white; 
+}
+
+.btn-reagendar {
+    background-color: #fcecc6; 
+    color: var(--color-principal); 
+    border: 1px solid var(--color-principal); 
+}
+
+.expanded-details .toggle-details {
+    display: block;
+    text-align: right;
+    margin-top: 15px;
+    font-size: 0.9em;
+    color: var(--color-principal);
+}
+
+
+.reservacion-card .toggle-less { display: none; }
+.reservacion-card.expanded .toggle-less { display: block; }
+.reservacion-card.expanded .toggle-more { display: none; }

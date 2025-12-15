@@ -1,0 +1,167 @@
+/*
+ * Archivo: agregar_mascota.css
+ * Estilos específicos para la página de Agregar Mascota
+ */
+
+/* ==================================== */
+/* Estilos Generales y Header */
+/* ==================================== */
+
+/* Asegura que el contenido principal tenga margen para la barra lateral (si no está en inicio_guarderia.css) */
+.main-content {
+    margin-left: 250px;
+    padding: 30px;
+    /* Los colores de fondo y texto deben venir de inicio_guarderia.css */
+}
+
+.back-link {
+    display: inline-block;
+    color: var(--color-principal, #f59f00); /* Naranja de HostPet */
+    text-decoration: none;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    font-size: 2.5em;
+    margin: 5px 0;
+    color: var(--color-texto, #333333);
+}
+
+.header p {
+    color: #777;
+    margin-bottom: 30px;
+}
+
+
+/* ==================================== */
+/* Estilos del Formulario Pet-Form */
+/* ==================================== */
+
+.pet-form {
+    display: flex;
+    flex-direction: column;
+    max-width: 650px; /* Ancho cómodo para el formulario */
+    background: #fff;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.form-section {
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+}
+.form-section:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    color: var(--color-texto);
+    margin-bottom: 8px;
+    font-size: 0.95em;
+}
+
+input[type="text"],
+input[type="number"],
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 1em;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+
+/* --- Tipos de Animal (Grid de Opciones) --- */
+.animal-type-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.type-option {
+    display: block;
+    cursor: pointer;
+    text-align: center;
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    transition: background-color 0.2s, border-color 0.2s;
+    font-weight: 600;
+    color: #555;
+}
+
+.type-option input[type="radio"] {
+    display: none; /* Ocultamos el radio button nativo */
+}
+
+/* Estilo para la opción seleccionada */
+.type-option input[type="radio"]:checked + span {
+    background-color: var(--color-principal, #f59f00);
+    color: white;
+    border-color: var(--color-principal, #f59f00);
+}
+
+.type-option input[type="radio"]:checked {
+    border-color: var(--color-principal, #f59f00);
+}
+.type-option span {
+    display: block;
+    border-radius: 4px; /* para que el fondo se vea bien */
+}
+.type-option:hover {
+    border-color: var(--color-principal, #f59f00);
+}
+
+
+/* --- Fila de Edad y Tamaño --- */
+.input-row {
+    display: flex;
+    gap: 20px;
+}
+.input-group {
+    flex: 1;
+}
+
+/* --- Botón Guardar --- */
+.button-group {
+    text-align: right;
+    margin-top: 20px;
+}
+
+.btn-guardar-mascota {
+    background-color: var(--color-principal, #f59f00);
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 1em;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.2s;
+}
+
+.btn-guardar-mascota:hover {
+    background-color: #e57e00;
+}
+
+.icon-save {
+    margin-right: 8px;
+    font-size: 1.2em;
+}

@@ -1,0 +1,148 @@
+/*
+ * Archivo: ayuda.css
+ * Estilos específicos para la página de Ayuda / FAQ
+ */
+
+:root {
+    --color-principal: #f59f00; 
+    --color-secundario: #d18800;
+    --color-fondo-claro: #fcfcfc;
+    --color-texto: #333;
+    --color-gris-claro: #eee;
+}
+
+/* Estilos de Layout (Asegúrate de que estos coincidan con los de inicio_guarderia.css) */
+.main-content {
+    /* Mantiene el offset del sidebar, asumiendo 250px */
+    margin-left: 250px; 
+    padding: 30px;
+    flex-grow: 1;
+}
+
+.back-link {
+    display: inline-block;
+    color: var(--color-principal, #f59f00); 
+    text-decoration: none;
+    font-weight: bold;
+    margin-bottom: 20px;
+    transition: color 0.2s;
+}
+.back-link:hover {
+    color: var(--color-secundario, #d18800);
+}
+
+/* ------------------------------------- */
+
+.ayuda-container {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 30px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.ayuda-header {
+    text-align: center;
+    margin-bottom: 40px;
+    border-bottom: 2px solid var(--color-gris-claro);
+    padding-bottom: 20px;
+}
+
+.ayuda-header h1 {
+    color: var(--color-principal);
+    font-size: 2.5em;
+    margin-bottom: 5px;
+}
+
+.ayuda-header p {
+    color: #666;
+    font-size: 1.1em;
+}
+
+/* --- Secciones de FAQ --- */
+
+.seccion-faq {
+    margin-bottom: 40px;
+}
+
+.seccion-titulo {
+    font-size: 1.8em;
+    color: var(--color-secundario);
+    border-left: 5px solid var(--color-principal);
+    padding-left: 15px;
+    margin-bottom: 25px;
+    background: var(--color-fondo-claro);
+    padding-top: 5px;
+    padding-bottom: 5px;
+}
+
+/* --- Ítems Individuales de Preguntas --- */
+
+.faq-item {
+    margin-bottom: 20px;
+    border: 1px solid #f0f0f0;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.faq-pregunta {
+    background: var(--color-fondo-claro);
+    color: var(--color-texto);
+    padding: 15px;
+    margin: 0;
+    font-size: 1.2em;
+    cursor: pointer; 
+    transition: background-color 0.2s;
+    font-weight: 600;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.faq-pregunta:hover {
+    background-color: #ffecc6; 
+}
+
+.faq-respuesta {
+    padding: 15px;
+    color: #555;
+    line-height: 1.6;
+}
+
+.faq-respuesta ul {
+    list-style-type: none;
+    padding-left: 0;
+    margin-top: 10px;
+}
+
+.faq-respuesta ul li {
+    margin-bottom: 8px;
+    padding-left: 25px;
+    position: relative;
+}
+
+.faq-respuesta ul li::before {
+    position: absolute;
+    left: 0;
+    color: var(--color-principal);
+    font-weight: bold;
+}
+
+/* --- Footer --- */
+
+.ayuda-footer {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px dashed var(--color-gris-claro);
+    margin-top: 40px;
+    color: #777;
+}
+
+.ayuda-footer a {
+    color: var(--color-principal);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.ayuda-footer a:hover {
+    text-decoration: underline;
+}

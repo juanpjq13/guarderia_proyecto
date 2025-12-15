@@ -1,0 +1,101 @@
+/* ==================================== */
+/* ESTILOS ESPECÍFICOS PARA SERVICIOS */
+/* ==================================== */
+
+/* Contenedor de las tarjetas para usar Flexbox o Grid */
+.services-container {
+    display: grid;
+    /* Crear 3 columnas (ya que eliminamos Entrenamiento Básico) */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 30px; /* Espacio entre las tarjetas */
+    margin-top: 30px;
+    padding: 20px;
+}
+
+/* Estilo para cada tarjeta de servicio */
+.service-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    padding: 30px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-top: 5px solid var(--color-secundario, #4CAF50); 
+    display: flex;
+    flex-direction: column;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* AJUSTE CLAVE: Contenedor para la imagen */
+.service-icon {
+    width: 100px; /* Tamaño fijo del contenedor */
+    height: 100px;
+    margin: 0 auto 15px auto; /* Centrar horizontalmente y dar margen inferior */
+    overflow: hidden;
+    border-radius: 50%; /* Opcional: para darle forma circular al contenedor */
+    display: flex; /* Usar flex para centrar la imagen */
+    justify-content: center;
+    align-items: center;
+    /* Puedes añadir un borde si quieres que resalte */
+    border: 3px solid var(--color-principal, #ff9800); 
+}
+
+/* AJUSTE CLAVE: Estilo de la imagen dentro del contenedor */
+.service-icon img {
+    width: 100%; 
+    height: 100%;
+    object-fit: cover; /* Asegura que la imagen llene el espacio sin distorsionarse (recorta si es necesario) */
+    display: block;
+}
+
+.service-card h2 {
+    color: var(--color-texto, #333);
+    margin-top: 0;
+    font-size: 1.4em;
+    margin-bottom: 10px;
+    text-align: center; /* Centrar el título también */
+}
+
+.service-card p {
+    color: #666;
+    font-size: 0.95em;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+/* Lista de características (Features) */
+.features {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 20px;
+}
+
+.features li {
+    font-size: 0.9em;
+    color: #444;
+    line-height: 1.8;
+}
+
+.features li::before {
+    content: "-"; /* Icono de pata como viñeta */
+    color: var(--color-principal, #ff9800);
+    font-weight: bold;
+    display: inline-block;
+    width: 1em;
+    margin-left: -1em;
+}
+
+/* Estilos de encabezado general */
+.header h1 {
+    font-size: 2.2em;
+    color: var(--color-texto, #333);
+    margin-bottom: 5px;
+}
+
+.header p {
+    color: #888;
+    font-size: 1em;
+}

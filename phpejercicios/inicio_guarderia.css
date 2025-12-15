@@ -1,0 +1,278 @@
+    :root {
+        --color-fondo: #fff5e8;
+        --color-principal: #f59f00; 
+        --color-texto: #333333;
+        --color-secundario: #48c774; 
+        --color-terciario: #4878c7; 
+        --color-cuaternario: #c748a0; 
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background-color: var(--color-fondo);
+        display: flex;
+        min-height: 100vh;
+    }
+
+    .sidebar {
+        width: 250px;
+        background-color: white;
+        box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
+        padding: 20px 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .logo-section {
+        display: flex;
+        align-items: center;
+        padding: 0 20px 30px;
+    }
+    .logo-section img {
+        width: 40px;
+        margin-right: 10px;
+    }
+    .logo-section span {
+        font-size: 24px;
+        font-weight: bold;
+        color: var(--color-principal);
+    }
+
+    .nav-menu a {
+        display: block;
+        padding: 15px 20px;
+        text-decoration: none;
+        color: var(--color-texto);
+        font-weight: bold;
+        transition: background-color 0.3s, color 0.3s;
+        border-left: 5px solid transparent;
+    }
+
+    .nav-menu a:hover {
+        background-color: #f0f0f0;
+    }
+
+    .nav-menu a.active {
+        color: var(--color-principal);
+        border-left: 5px solid var(--color-principal);
+        background-color: #fef8f0; 
+    }
+
+    .profile-logout {
+        padding: 20px;
+        border-top: 1px solid #eee;
+    }
+    .profile-info {
+        display: flex;
+        align-items: center;
+        margin-bottom: 15px;
+        font-weight: bold;
+        color: var(--color-texto);
+    }
+
+    .profile-info .avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: #ccc; 
+        margin-right: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden; 
+        font-size: 1.5em;
+    }
+
+    .profile-info .avatar .avatar-img-small {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; 
+    }
+
+    .sign-out a {
+        display: block;
+        color: #888;
+        text-decoration: none;
+        font-size: 0.9em;
+    }
+
+    .main-content {
+        flex-grow: 1;
+        padding: 40px;
+        overflow-y: auto;
+    }
+
+    .welcome-header h1 {
+        font-size: 32px;
+        margin: 5px 0 5px;
+        color: var(--color-texto);
+    }
+    .welcome-header p {
+        font-size: 16px;
+        color: #888;
+        margin-bottom: 30px;
+    }
+
+    .quick-access-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        margin-bottom: 40px;
+    }
+
+    .access-card {
+        display: block;
+        text-align: center;
+        /* RECUADRO DE LA TARJETA: Padding ajustado para hacerlo grande */
+        padding: 30px 20px;
+        border-radius: 10px;
+        background-color: white;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        text-decoration: none;
+        color: var(--color-texto);
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .access-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .access-card .icon {
+        /* CONTENEDOR DE IMAGEN (FRAME): 110px x 110px */
+        font-size: 2em;
+        width: 110px; 
+        height: 110px; 
+        border-radius: 8px;
+        margin: 0 auto 15px; 
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        overflow: hidden;
+    }
+
+    .access-card .icon .access-img-large {
+        /* IMAGEN: Llenará el 100% del contenedor */
+        width: 100%; 
+        height: 100%; 
+        /* Usamos 'cover' para que las imágenes cuadradas (logo.jpg, logobaño.jpg) 
+        llenen el espacio sin bordes. */
+        object-fit: cover; 
+        border-radius: 8px; 
+    }
+
+    /* Si la imagen de 'reservaciones.jpg' (692x519) se recorta demasiado en los lados, 
+    podrías usar 'object-fit: contain' solo para esa tarjeta para verla completa, 
+    pero dejaría un pequeño borde en la parte superior/inferior. */
+    /* Si deseas que la imagen de reservaciones se vea COMPLETA (a costa de dejar bordes):
+    .card-reservations .icon .access-img-large {
+        object-fit: contain; 
+    } 
+    */
+
+
+    .access-card .icon .access-icon-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; 
+    }
+
+    /* Nota: Se eliminaron los background-color de .card-add, .card-services, .card-reservations en pasos anteriores. */
+    .card-profile .icon { background-color: var(--color-principal); } 
+
+    .access-card span {
+        font-weight: bold;
+        display: block;
+        margin-top: 10px;
+        font-size: 1em;
+    }
+
+    .list-section h2 {
+        font-size: 20px;
+        color: var(--color-texto);
+        margin-top: 0;
+        margin-bottom: 15px;
+        border-bottom: 2px solid var(--color-principal);
+        display: inline-block;
+        padding-bottom: 5px;
+    }
+
+    .list-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 15px;
+    }
+    .list-header a {
+        color: var(--color-principal);
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 0.9em;
+    }
+
+    .empty-state {
+        background-color: white;
+        padding: 30px;
+        border-radius: 8px;
+        text-align: center;
+        color: #888;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    }
+
+    .pet-list-dashboard {
+        background-color: white;
+        padding: 15px;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .pet-card-dashboard {
+        display: flex;
+        align-items: center;
+        padding: 10px;
+        background-color: #fcfcfc;
+        border: 1px solid #eee;
+        border-radius: 8px;
+        transition: background-color 0.2s;
+    }
+
+    .pet-card-dashboard:hover {
+        background-color: #f0f0f0;
+    }
+
+    .pet-icon-dashboard {
+        font-size: 1.8em;
+        margin-right: 15px;
+    }
+
+    .pet-details-dashboard {
+        flex-grow: 1;
+    }
+
+    .pet-details-dashboard h4 {
+        margin: 0;
+        font-size: 1em;
+        color: #333;
+        font-weight: bold;
+    }
+
+    .pet-details-dashboard p {
+        margin: 0;
+        font-size: 0.85em;
+        color: #888;
+    }
+
+    .btn-ver-todas {
+        display: block;
+        text-align: right;
+        margin-top: 10px;
+        color: var(--color-principal, #f59f00);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.9em;
+    }

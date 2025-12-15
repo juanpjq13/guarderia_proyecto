@@ -1,0 +1,227 @@
+/* Variables y Base */
+:root {
+    --color-fondo: #fff5e8;
+    --color-principal: #f59f00;
+    --color-texto: #333333;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    display: flex;
+    min-height: 100vh;
+    background-color: var(--color-fondo);
+}
+
+/* Contenedor Principal de Dos Columnas */
+.split-container {
+    display: flex;
+    width: 100%;
+    position: relative; 
+}
+
+/* Estilo para el botón de Volver al Inicio */
+.back-button {
+    position: absolute; 
+    top: 20px; 
+    left: 20px;
+    text-decoration: none;
+    color: var(--color-principal);
+    font-weight: bold;
+    padding: 8px 15px;
+    border: 1px solid var(--color-principal);
+    border-radius: 5px;
+    background-color: white;
+    transition: background-color 0.3s;
+    z-index: 10; 
+}
+
+.back-button:hover {
+    background-color: var(--color-fondo);
+}
+/* Fin estilo botón */
+
+/* Columna Izquierda (Formulario) */
+.left-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* Contenedor del Formulario (Tarjeta) */
+.form-card {
+    background-color: white;
+    padding: 40px 50px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+    text-align: left;
+}
+
+/* Estilo del Header del Formulario */
+.form-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+}
+.form-header img {
+    width: 30px;
+    height: 30px;
+    margin-right: 8px;
+}
+.form-header span {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--color-principal);
+}
+
+/* Estilos de la Tarjeta y Grupos de Input */
+.form-card h2 {
+    font-size: 24px;
+    color: var(--color-texto);
+    margin-bottom: 25px;
+    text-align: left;
+}
+.input-group {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    padding: 0 10px;
+    background-color: #f9f9f9;
+}
+.input-group input {
+    border: none;
+    padding: 10px 0;
+    flex-grow: 1;
+    font-size: 1em;
+    background: transparent;
+}
+.input-group input:focus {
+    outline: none;
+}
+.input-icon {
+    color: #888;
+    margin-right: 10px;
+    font-size: 1.2em;
+}
+
+/* Estilos del Checkbox "Recuérdame" */
+.remember-me-group {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; 
+    margin-bottom: 15px;
+    font-size: 0.9em;
+    color: var(--color-texto);
+}
+.remember-me-group input[type="checkbox"] {
+    border: 1px solid #ccc;
+    width: 16px;
+    height: 16px;
+    margin: 0 5px 0 0;
+    padding: 0;
+    cursor: pointer;
+}
+
+input[type="submit"] {
+    width: 100%;
+    background-color: var(--color-principal);
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: bold;
+    margin-top: 10px;
+    transition: background-color 0.3s;
+}
+input[type="submit"]:hover {
+    background-color: #e09000;
+}
+.forgot-password {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.9em;
+}
+.forgot-password a {
+    color: var(--color-principal);
+    text-decoration: none;
+    font-weight: bold;
+}
+.register-prompt {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 0.9em;
+}
+.register-prompt a {
+    color: var(--color-principal);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Columna Derecha (Cuadrícula de Imágenes) */
+.right-panel {
+    flex: 1;
+    background-color: var(--color-principal);
+    display: flex;
+    flex-direction: column; 
+    align-items: center;
+    justify-content: center; 
+    padding: 20px;
+}
+
+/* Estilos para el Collage de Círculos - Configuración de Cuadrícula 3-4-3 */
+.image-collage-grid {
+    display: grid;
+    /* Definimos 4 columnas. La base para la fila de 4. */
+    grid-template-columns: repeat(4, 1fr);
+    /* Definimos 3 filas. */
+    grid-template-rows: repeat(3, 1fr);
+    gap: 5px 15px; /* Menos espacio vertical, más horizontal */
+    width: 90%;
+    max-width: 600px; 
+    height: 550px;
+    margin: auto;
+    align-items: center; 
+    justify-items: center; 
+}
+
+.collage-image {
+    /* Definimos un tamaño de imagen que se ajuste bien */
+    width: 130px; 
+    height: 130px;
+    object-fit: cover;
+    border-radius: 50%; 
+    border: 5px solid white; 
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    display: block;
+}
+
+/* ----------------------------------------------------
+    AJUSTE: USAMOS GRID-COLUMN (reemplazando grid-area)
+    ---------------------------------------------------- */
+
+/* --- FILA SUPERIOR (3 Imágenes - Fila 1) --- */
+/* Las imágenes 1 y 3 se quedan en sus columnas predeterminadas 1 y 4 */
+/* Imagen 2 (Centro): Abarca dos columnas (la 2 y la 3) para juntar las 3 */
+.collage-item-2 { 
+    grid-column: 2 / span 2; /* Empieza en la línea 2, abarca 2 columnas */
+    width: 150px; 
+    height: 150px;
+}
+
+/* --- FILA INFERIOR (3 Imágenes - Fila 3) --- */
+/* Las imágenes 8 y 10 se quedan en sus columnas predeterminadas 1 y 4 */
+/* Imagen 9 (Centro): Abarca dos columnas (la 2 y la 3) para juntar las 3 */
+.collage-item-9 { 
+    grid-column: 2 / span 2; /* Empieza en la línea 2, abarca 2 columnas */
+    width: 150px; 
+    height: 150px;
+}
